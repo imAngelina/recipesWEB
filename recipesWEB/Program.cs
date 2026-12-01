@@ -1,5 +1,7 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using recipesDATA;
+using recipesDATA.Entities;
 using recipesService.Interfaces;
 using recipesService.Services;
 
@@ -10,10 +12,17 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<RecipesDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection")));
+
+builder.Services.AddIdentity<User, IdentityRole<Guid>>()
+    .AddEntityFrameworkStores<RecipesDbContext>()
+    .AddDefaultTokenProviders();
+
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IRecipeService, RecipeService>();
 builder.Services.AddScoped<IIngredientService, IngredientService>();
 builder.Services.AddScoped<IRecipeIngredientService, RecipeIngredientService>();
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -28,7 +37,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

@@ -29,6 +29,8 @@ namespace recipesDATA.Configurations
                 .WithOne(ri => ri.Recipe)
                 .HasForeignKey(ri => ri.RecipeId)
                 .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(r => r.User).WithMany(u => u.Recipes).HasForeignKey(r => r.UserId).IsRequired(false).OnDelete(DeleteBehavior.SetNull);
+
             builder.HasData(
                  new Recipe
                  {

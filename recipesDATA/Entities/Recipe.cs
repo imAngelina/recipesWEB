@@ -27,5 +27,11 @@ namespace recipesDATA.Entities
         public Category Category { get; set; }
         public ICollection<RecipeIngredient> RecipeIngredients { get; set; }
     = new List<RecipeIngredient>();
+
+        public Guid? UserId { get; set; }
+        public User? User { get; set; }
+
+        public ICollection<FavoriteRecipe> FavoriteRecipes { get; set; } = new List<FavoriteRecipe>();
     }
+
 }

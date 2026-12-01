@@ -22,6 +22,7 @@ namespace recipesDATA
         public DbSet<Ingredient> Ingredients { get; set; }
 
         public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
+        public DbSet<FavoriteRecipe> FavoriteRecipes { get; set; } 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -32,6 +33,7 @@ namespace recipesDATA
             modelBuilder.ApplyConfiguration(new RecipeConfiguration());
             modelBuilder.ApplyConfiguration(new IngredientConfiguration());
             modelBuilder.ApplyConfiguration(new RecipeIngredientConfiguration());
+            modelBuilder.ApplyConfiguration(new FavoriteRecipeConfiguration());
         }
     }
 }
