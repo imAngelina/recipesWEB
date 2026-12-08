@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using recipesDATA.Configurations;
 using recipesDATA.Entities;
 using System;
@@ -10,7 +12,7 @@ using System.Threading.Tasks;
 
 namespace recipesDATA
 {
-    public class RecipesDbContext:DbContext
+    public class RecipesDbContext: IdentityDbContext<User, IdentityRole<Guid>, Guid>
     {
         public RecipesDbContext(DbContextOptions<RecipesDbContext> options)
     : base(options)
